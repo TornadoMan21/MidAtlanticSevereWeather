@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: severe-weather-map
+    env: python
+    region: oregon
+    plan: free
+    rootDir: weather-widget
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+      - key: CACHE_DIR
+        value: "/tmp"

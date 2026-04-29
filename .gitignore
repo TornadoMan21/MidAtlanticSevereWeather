@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# cached GeoJSON downloads (fetched at runtime)
+counties.geojson
+states.geojson
+
+# generated static map (served live by the app)
+*.html
+
+# local cache dir
+/tmp/
